@@ -4,7 +4,7 @@ This Windows add-on brings the single-seat Su-35S to GTA VI with a revised cockp
 
 ![Su-35S carrying external stores above the coastline](screenshots/flanker.png)
 
-**Source release.** You can read and test the flight scripts, build the Menyoo plugins and inspect the Windows installer here. The installer download is private. A clone alone cannot spawn the aircraft because the game assets, textures and models are excluded.
+**[Download the scripts and compiled plugins](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/tag/runtime-v1.0.0)** · For existing Su-35S installations only. The runtime ZIP requires the aircraft, five livery slots and external store assets. The full installer remains private.
 
 | What you want to understand | Start here |
 |---|---|
@@ -23,6 +23,14 @@ This Windows add-on brings the single-seat Su-35S to GTA VI with a revised cockp
 - Menyoo DX12 `4.3.2` with plugins enabled
 
 ## Install
+
+### Public runtime ZIP
+
+1. Close the game and runner. Download `Su35-Runtime-v1.0.0.zip` from the release assets and extract it outside the game folder.
+2. Read [the compatibility and backup instructions](docs/runtime.md) before copying files. If you already have the complete 1.0.0 setup, the six main files are identical.
+3. Merge the **contents** of `package` into the runner folder containing `vise_core.dll`. Keep your existing HUD script.
+
+### Full installer (private)
 
 If you have a copy of `Su35-Setup.exe`, close the game and runner first.
 
