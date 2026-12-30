@@ -1,0 +1,15 @@
+/out/
+/private/
+__pycache__/
+*.exe
+*.dll
+*.asi
+*.zip
+*.blend*
+*.glb
+*.dds
+*.dgtex
+*.zmt
+*.zft
+*.zdr
+*.ztyp

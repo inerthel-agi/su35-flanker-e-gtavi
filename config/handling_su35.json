@@ -1,0 +1,42 @@
+{
+  "build": "1.0.2.1",
+  "model": "su35",
+  "status": "offline export, flight behavior unmeasured",
+  "body": {
+    "fMass": 19000,
+    "vecInertiaMultiplier.x": 1.04,
+    "vecInertiaMultiplier.y": 1.03,
+    "vecInertiaMultiplier.z": 1.05
+  },
+  "flight": {
+    "fThrust": 2.355,
+    "fThrustFallOff": 4.4e-05,
+    "fSideSlipMult": 0.0135,
+    "fFormLiftMult": 0.000229,
+    "fAttackLiftMult": 12.4,
+    "fAttackDiveMult": 10.4,
+    "fGearDownDragV": 0.039,
+    "fGearDownLiftMult": 0.938,
+    "fWindMult": 0.054,
+    "fMoveRes": 0.044,
+    "vecTurnRes": [
+      0.788,
+      0.723,
+      0.755
+    ],
+    "vecSpeedRes": [
+      0.077,
+      0.088,
+      0.092
+    ],
+    "fThrustVectoring": 0.945,
+    "fPitchMult": 0.000615,
+    "fPitchStabilise": 6.1e-05,
+    "fRollMult": 0.00455
+  },
+  "gear_degrees": {
+    "fGearDoorFrontOpen": 89,
+    "fGearDoorRearOpen": 88,
+    "fGearDoorRearOpen2": 88
+  }
+}

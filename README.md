@@ -4,7 +4,16 @@ This Windows add-on brings the single-seat Su-35S to GTA VI with a revised cockp
 
 ![Su-35S carrying external stores above the coastline](screenshots/flanker.png)
 
-**Availability** · This repository contains documentation and in-game screenshots. The installer is currently private.
+**Source release.** You can read and test the flight scripts, build the Menyoo plugins and inspect the Windows installer here. The installer download is private. A clone alone cannot spawn the aircraft because the game assets, textures and models are excluded.
+
+| What you want to understand | Start here |
+|---|---|
+| How a menu selection changes the aircraft | [Follow a request from Menyoo to Luau](docs/how-it-works.md) |
+| How the aircraft flies | [Flight settings](config/handling_su35.json) and [maneuver controller](scripts/su35_cobra_tvc.luau) |
+| Which stations carry each loadout | [Rack definitions](config/stations.json) and [reload logic](scripts/payloads.luau) |
+| How the menu and game communicate | [Menyoo plugin](plugins/menyoo.cpp) and [VISE bridge](plugins/bridge.cpp) |
+| What setup changes and restores | [Windows interface](installer/Setup.cs) and [installation script](installer/Install-Su35.ps1) |
+| How to run the [tests](tests) or compile the plugins | [Developer guide](docs/development.md) |
 
 ## Requirements
 
@@ -68,6 +77,9 @@ Fly level with the engine running. Use the keyboard shortcut or tap Right on the
 |---|---|---|---|---|
 | Pugachev Cobra | Ctrl+J | Once | 45–320 m/s | Above 30 m |
 | Kulbit | Ctrl+K | Twice | 35–200 m/s | At least 100 m |
+| Kvochur bell | Ctrl+L | Three times | 45–200 m/s | At least 120 m |
+
+Allow six seconds between commands. The controller checks the aircraft, speed and height before starting a maneuver.
 
 | Above the clouds | Night flight |
 |:---:|:---:|
@@ -77,6 +89,7 @@ Fly level with the engine running. Use the keyboard shortcut or tap Right on the
 
 - The loadouts change visible stores only. The game controls ammunition, damage and guidance. Empty racks do not prevent firing.
 - The cockpit instrument artwork includes a static map and illustrative flight values.
+- The [public HUD script](scripts/su35_hud.luau) displays the text “Sukhoi” because the private logo artwork is omitted.
 - Setup stops if it encounters an unknown Workshop catalog or incompatible vehicle files. Keep the existing files in place and check the selected folder.
 
 ## License

@@ -1,0 +1,76 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Su-35S Setup" Width="700" SizeToContent="Height" Background="#111A24"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI"
+        Foreground="#F6FAFF" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#2C3B4D"/>
+      <Setter Property="Foreground" Value="#F2F7FC"/>
+      <Setter Property="Padding" Value="20,9"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="box" Background="{TemplateBinding Background}" CornerRadius="3"
+                    BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="box" Property="Opacity" Value=".86"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="box" Property="BorderBrush" Value="#F8FBFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="box" Property="Opacity" Value=".65"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="box" Property="Opacity" Value=".48"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <Grid Margin="28,18,28,18">
+        <TextBlock x:Name="Model" FontSize="25" FontWeight="SemiBold" Text="Su-35S Flanker-E"/>
+        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas"
+                   FontSize="14" Foreground="#B4C9DA" Text="GTA VI  /  1.0.2.1"/>
+      </Grid>
+      <Image x:Name="Aircraft" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+             AutomationProperties.Name="Su-35S in Blue 25 livery"/>
+      <Border Background="#1E2C3B" Padding="28,12">
+        <TextBlock TextWrapping="Wrap" Foreground="#DFEBF6">
+          <Run x:Name="Product" FontWeight="SemiBold" Text="Su-35S only"/><Run x:Name="Features" Text="    /    Revised cockpit, 5 liveries and 4 loadouts"/>
+        </TextBlock>
+      </Border>
+      <StackPanel Margin="28,20,28,18">
+        <TextBlock FontWeight="SemiBold" FontSize="16" Text="VISE installation folder"/>
+        <TextBlock Margin="0,4,0,13" Foreground="#B7C7D7" Text="Choose the folder containing vise_core.dll. Close the game before installing." TextWrapping="Wrap"/>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="Destination" AutomationProperties.Name="VISE installation folder" Foreground="#F7FAFF"
+                   CaretBrush="#F7FAFF" Background="#0A121B" VerticalContentAlignment="Center"
+                   BorderBrush="#4C6175" Padding="10,6" FontFamily="Consolas" FontSize="14"/>
+          <Button x:Name="Browse" Grid.Column="1" Margin="10,0,0,0" Content="_Browse…"/>
+        </Grid>
+        <TextBlock x:Name="Status" MinHeight="38" Margin="0,12,0,0" Foreground="#B7C7D7" TextWrapping="Wrap"
+                   Text="Requires VISE 1.2.2 and Menyoo DX12 4.3.2 with plugins enabled."/>
+        <ProgressBar x:Name="Progress" Height="3" Margin="0,3,0,0" BorderThickness="0" Foreground="#97D8FF" Background="#283746"/>
+      </StackPanel>
+      <Grid Margin="28,0,28,22">
+        <Button x:Name="Credits" Content="_Credits and licenses" HorizontalAlignment="Left" Background="Transparent" Padding="0,9" Foreground="#B4D9F4"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="CloseSetup" Content="Close" Margin="0,0,10,0" IsCancel="True"/>
+          <Button x:Name="Action" Background="#9EDBFF" Foreground="#0A1D29" MinWidth="146" Content="Install Su-35S" IsEnabled="False"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
