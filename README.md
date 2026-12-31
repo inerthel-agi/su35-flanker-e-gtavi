@@ -19,10 +19,12 @@ Some screenshots show additional paint schemes from the five-slot edition. The O
 ## Install
 
 1. Close GTA VI and the runner. Save [Su35-Original-Setup.exe](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/download/original-v1.0.0/Su35-Original-Setup.exe) outside both folders. The EXE contains the required plugins and scripts.
-2. Run the EXE. Under **VISE installation folder**, click **Browse** and choose the folder containing `vise_core.dll`.
+2. Run the EXE. In **Su-35S Original Setup**, under **VISE installation folder**, click **Browse** and choose the folder containing `vise_core.dll`.
 3. Under **GTA VI 1.0.2.1 game folder**, click **Select** and choose the folder containing the three RPF archives. Setup can also use a complete Vehicle Workshop export with the original catalogs and LAZER files.
 4. Click **Install Su-35S** and wait for confirmation. Setup reads the archives without modifying them, builds two catalogs and four aircraft resources locally, then checks their hashes before installation.
 5. Start the runner manually. In Menyoo, spawn by model name `su35`. Enter the aircraft to select a loadout or paint.
+
+If you already installed Original 1.0.0, you can keep flying without reinstalling. The refreshed installer also recognizes the previous installation receipt.
 
 Keep the EXE and the runner's `.su35-original-backups` folder. Setup uses the receipt and backups to restore the prior files.
 
@@ -31,7 +33,7 @@ Keep the EXE and the runner's `.su35-original-backups` folder. Setup uses the re
 From the download folder, run these commands in PowerShell. Enter the game directory without quotes when prompted.
 
 ```powershell
-$expected = '2028f7423e788cf843729f5a4bbaf9041d492b266d761a1e439edc5079a4d1de'
+$expected = 'bf5e47e72af4b7c782e32d465bdd5b7b3c5be9da0830ca307fc6580f6eaa2b87'
 if ((Get-FileHash .\Su35-Original-Setup.exe -Algorithm SHA256).Hash -ne $expected) {
     throw 'Installer checksum mismatch'
 }
