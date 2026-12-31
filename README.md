@@ -1,52 +1,54 @@
 # Sukhoi Su-35S Flanker-E for GTA VI
 
-This Windows add-on brings the single-seat Su-35S to GTA VI with a revised cockpit, five livery slots and four visual loadouts. Spawn it as `su35` in Menyoo.
+**[Download Su35-Original-Setup.exe](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/download/original-v1.0.0/Su35-Original-Setup.exe)** · Windows x64 · 81.2 MiB · [Release notes](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/tag/original-v1.0.0)
+
+The Original edition installs the Su-35S for GTA VI with a revised cockpit, the 902 paint in 4K and 2K, and four visual loadouts. You can start with a clean VISE runner. No previous Su-35 installation is required.
 
 ![Su-35S carrying external stores above the coastline](screenshots/flanker.png)
 
-**[Download the scripts and compiled plugins](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/tag/runtime-v1.0.0)** · For existing Su-35S installations only. The runtime ZIP requires the aircraft, five livery slots and external store assets. The full installer remains private.
-
-| What you want to understand | Start here |
-|---|---|
-| How a menu selection changes the aircraft | [Follow a request from Menyoo to Luau](docs/how-it-works.md) |
-| How the aircraft flies | [Flight settings](config/handling_su35.json) and [maneuver controller](scripts/su35_cobra_tvc.luau) |
-| Which stations carry each loadout | [Rack definitions](config/stations.json) and [reload logic](scripts/payloads.luau) |
-| How the menu and game communicate | [Menyoo plugin](plugins/menyoo.cpp) and [VISE bridge](plugins/bridge.cpp) |
-| What setup changes and restores | [Windows interface](installer/Setup.cs) and [installation script](installer/Install-Su35.ps1) |
-| How to run the [tests](tests) or compile the plugins | [Developer guide](docs/development.md) |
+Some screenshots show additional paint schemes from the five-slot edition. The Original installer includes only 902.
 
 ## Requirements
 
-- Windows x64 with Windows PowerShell
-- GTA VI build `1.0.2.1`
-- VISE with Luau, VFS and Textures enabled. The tested bundle is `1.2.2`.
-- Menyoo DX12 `4.3.2` with plugins enabled
+- Windows x64 with Windows PowerShell and .NET Framework 4.x with WPF.
+- GTA VI build `1.0.2.1` with the original `data.rpf`, `packs.rpf` and `levels.rpf` in the same folder.
+- A separate VISE runner with `vise_core.dll` and `vise-bundle.json`. The tested VISE bundle is `1.2.2` with Luau, VFS and Textures enabled.
+- Menyoo DX12 `4.3.2` with plugins enabled.
+- A clean Workshop vehicle catalog. If you already have Workshop vehicles or a different Su-35 edition, use a separate clean runner to preserve them.
 
 ## Install
 
-### Public runtime ZIP
+1. Close GTA VI and the runner. Save [Su35-Original-Setup.exe](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/download/original-v1.0.0/Su35-Original-Setup.exe) outside both folders. The EXE contains the required plugins and scripts.
+2. Run the EXE. Under **VISE installation folder**, click **Browse** and choose the folder containing `vise_core.dll`.
+3. Under **GTA VI 1.0.2.1 game folder**, click **Select** and choose the folder containing the three RPF archives. Setup can also use a complete Vehicle Workshop export with the original catalogs and LAZER files.
+4. Click **Install Su-35S** and wait for confirmation. Setup reads the archives without modifying them, builds two catalogs and four aircraft resources locally, then checks their hashes before installation.
+5. Start the runner manually. In Menyoo, spawn by model name `su35`. Enter the aircraft to select a loadout or paint.
 
-1. Close the game and runner. Download `Su35-Runtime-v1.0.0.zip` from the release assets and extract it outside the game folder.
-2. Read [the compatibility and backup instructions](docs/runtime.md) before copying files. If you already have the complete 1.0.0 setup, the six main files are identical.
-3. Merge the **contents** of `package` into the runner folder containing `vise_core.dll`. Keep your existing HUD script.
+Keep the EXE and the runner's `.su35-original-backups` folder. Setup uses the receipt and backups to restore the prior files.
 
-### Full installer (private)
+### Verify before installing
 
-If you have a copy of `Su35-Setup.exe`, close the game and runner first.
-
-1. Start `Su35-Setup.exe` and click **Browse**.
-2. Select the VISE runner folder containing `vise_core.dll`.
-3. Click **Install Su-35S**. Wait for confirmation, then start the runner manually.
-
-Setup adds only the Su-35S. It saves replaced files and the installation receipt in `.su35-backups` inside the runner folder. Keep that folder and the EXE for removal.
-
-To uninstall, close the game, select the same folder and click **Uninstall Su-35S**. If other packages have since updated the shared catalog, remove them in reverse installation order first.
-
-To verify the embedded package without installing, run this from the folder containing the EXE in PowerShell.
+From the download folder, run these commands in PowerShell. Enter the game directory without quotes when prompted.
 
 ```powershell
-.\Su35-Setup.exe --verify | Out-String
+$expected = '2028f7423e788cf843729f5a4bbaf9041d492b266d761a1e439edc5079a4d1de'
+if ((Get-FileHash .\Su35-Original-Setup.exe -Algorithm SHA256).Hash -ne $expected) {
+    throw 'Installer checksum mismatch'
+}
+$game = Read-Host 'GTA VI 1.0.2.1 folder'
+.\Su35-Original-Setup.exe --verify $game | Out-String
+if ($LASTEXITCODE -ne 0) { throw 'Verification failed' }
 ```
+
+This checks the download, embedded package and all six reconstructions without installing anything.
+
+### Uninstall
+
+Close the game and runner. Open the same EXE, select the same VISE folder and click **Uninstall Su-35S**. Removal does not require the game archives. If setup reports changed files, keep the receipt and backups intact.
+
+### Existing five-slot installations
+
+The [runtime ZIP](https://github.com/inerthel-agi/su35-flanker-e-gtavi/releases/tag/runtime-v1.0.0) is for existing five-slot installations only. **Do not install that ZIP over the Original edition.** It contains different menu bindings. See the [runtime guide](docs/runtime.md) for details.
 
 ## Usage
 
@@ -73,9 +75,6 @@ Open **Menyoo → Plugins → Su-35S Liveries** while seated. Changing paint pre
 |---:|---|---|
 | 1 | 902 Original 4K (default) | 4K |
 | 2 | 902 Original 2K | 2K |
-| 3 | 01 Red \| Gray | 4K |
-| 4 | 22nd IAP \| Blue 25 | 4K |
-| 5 | EASA Sol-01 | 4K |
 
 ### Flight controls
 
@@ -93,8 +92,22 @@ Allow six seconds between commands. The controller checks the aircraft, speed an
 |:---:|:---:|
 | [![Rear view with the sun above the clouds](screenshots/sunset.png)](screenshots/sunset.png) | [![Twin afterburners above the city at night](screenshots/night-flight.png)](screenshots/night-flight.png) |
 
+## Source and tests
+
+The repository documents the five-slot runtime and shared installer design. The Original EXE uses two paint bindings and generates its game-dependent files locally. The source archives do not install the aircraft.
+
+| What you want to understand | Start here |
+|---|---|
+| How a menu selection changes the aircraft | [Follow a request from Menyoo to Luau](docs/how-it-works.md) |
+| How the aircraft flies | [Flight settings](config/handling_su35.json) and [maneuver controller](scripts/su35_cobra_tvc.luau) |
+| Which stations carry each loadout | [Rack definitions](config/stations.json) and [reload logic](scripts/payloads.luau) |
+| How the menu and game communicate | [Menyoo plugin](plugins/menyoo.cpp) and [VISE bridge](plugins/bridge.cpp) |
+| What setup changes and restores | [Windows interface](installer/Setup.cs) and [installation script](installer/Install-Su35.ps1) |
+| How to run the [tests](tests) or compile the plugins | [Developer guide](docs/development.md) |
+
 ## Limitations
 
+- Installation and removal were tested offline. In-game behavior of this release has not been independently verified.
 - The loadouts change visible stores only. The game controls ammunition, damage and guidance. Empty racks do not prevent firing.
 - The cockpit instrument artwork includes a static map and illustrative flight values.
 - The [public HUD script](scripts/su35_hud.luau) displays the text “Sukhoi” because the private logo artwork is omitted.
