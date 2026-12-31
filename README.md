@@ -12,7 +12,7 @@ Some screenshots show additional paint schemes from the five-slot edition. The O
 
 - Windows x64 with Windows PowerShell and .NET Framework 4.x with WPF.
 - GTA VI build `1.0.2.1` with the original `data.rpf`, `packs.rpf` and `levels.rpf` in the same folder.
-- A separate VISE runner with `vise_core.dll` and `vise-bundle.json`. The tested VISE bundle is `1.2.2` with Luau, VFS and Textures enabled.
+- A separate VISE runner with `vise_core.dll` and `vise-bundle.json`. Setup was tested offline with VISE `1.2.2` and `1.2.5` with Luau, VFS and Textures enabled.
 - Menyoo DX12 `4.3.2` with plugins enabled.
 - A clean Workshop vehicle catalog. If you already have Workshop vehicles or a different Su-35 edition, use a separate clean runner to preserve them.
 
@@ -28,12 +28,18 @@ If you already installed Original 1.0.0, you can keep flying without reinstallin
 
 Keep the EXE and the runner's `.su35-original-backups` folder. Setup uses the receipt and backups to restore the prior files.
 
+### If the button says Check Su-35S
+
+Setup found a Su-35 in the selected runner without an Original edition receipt. **Check Su-35S** checks the aircraft files, flight profile and catalog hashes against the existing installation. This check is read-only and needs no GTA VI folder. It does not install Original or change your fleet.
+
+For a fresh test, select a separate runner with a clean Workshop catalog. Removing only the existing aircraft folder would leave its catalog entries behind. With VODKA Continued, an empty `vodka-portable.txt` beside the test launcher keeps launcher settings separate. Confirm that the launcher points to the test runner before starting.
+
 ### Verify before installing
 
 From the download folder, run these commands in PowerShell. Enter the game directory without quotes when prompted.
 
 ```powershell
-$expected = 'bf5e47e72af4b7c782e32d465bdd5b7b3c5be9da0830ca307fc6580f6eaa2b87'
+$expected = '33d95a28ef5e7b1947cdd08157ccadc1c753cf2efbe7de69e1852584f74229df'
 if ((Get-FileHash .\Su35-Original-Setup.exe -Algorithm SHA256).Hash -ne $expected) {
     throw 'Installer checksum mismatch'
 }
